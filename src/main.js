@@ -118,6 +118,16 @@ function applyTheme(theme) {
   if (icon) {
     icon.textContent = theme === 'dark' ? '☀️' : '🌙'
   }
+  // sync the brower's theme-color meta tag with the active CSS token.
+  // getComputedStyle reads the updated theme's variable value.
+  const themeColor = getComputedStyle(document.documentElement)
+    .getPropertyValue('--color-primary')
+    .trim()
+
+  const themeMeta = document.querySelector('meta["name=theme-color"]')
+  if (themeMeta && themeColor) {
+    themeMeta.setAttribute('content', themeColor)
+  }
 }
 
 /**
